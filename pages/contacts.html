@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Учебный магазин</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; color: #212529; background: #fff; }
+    .skip-link { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px; background: white; }
+    .skip-link:focus { top: 8px; }
+    .sidebar { width: 245px; min-height: 100vh; padding: 16px 14px; background: #212529; color: white; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; }
+    .brand { display: flex; gap: 10px; align-items: center; padding-bottom: 16px; margin-bottom: 12px; border-bottom: 1px solid #495057; font-size: 24px; }
+    .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; background: #fff; color: #212529; font-weight: 700; }
+    .sidebar .nav-link { color: #fff; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+    .sidebar .nav-link:hover { background: #343a40; }
+    .sidebar .nav-link.active { background: #0d6efd; }
+    .nav-icon { width: 18px; text-align: center; }
+    .account { margin-top: auto; padding: 16px 12px 0; border-top: 1px solid #495057; }
+    .account small { color: #ced4da; }
+    .page { margin-left: 245px; min-height: 100vh; padding: 72px 5% 20px; display: flex; flex-direction: column; }
+    .page-header { text-align: center; margin-bottom: 64px; }
+    .page-header h1 { font-size: 44px; font-weight: 400; margin: 8px 0; }
+    .page-header p { color: #6c757d; font-size: 18px; margin: 12px 0 0; }
+    main { flex: 1; width: 100%; max-width: 1140px; margin-inline: auto; }
+    .page-footer { margin-top: 56px; padding-top: 16px; color: #6c757d; font-size: 14px; border-top: 1px solid #e9ecef; }
+    .contact-form { max-width: 420px; border: 1px solid #ced4da; border-radius: 8px; padding: 20px; }
+    .contact-form .form-control { min-height: 44px; }
+    .contact-form textarea { min-height: 100px; }
+    .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    :focus-visible { outline: 3px solid #6ea8fe; outline-offset: 3px; }
+    @media (max-width: 767.98px) {
+      .sidebar { position: static; width: 100%; min-height: auto; padding: 14px 18px; }
+      .brand { padding-bottom: 10px; margin-bottom: 10px; font-size: 21px; }
+      .sidebar .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+      .account { padding: 12px 0 0; margin-top: 14px; }
+      .account small { margin-left: 8px; }
+      .page { margin-left: 0; padding: 30px 20px 20px; min-height: calc(100vh - 250px); }
+      .page-header { margin-bottom: 30px; }
+      .page-header h1 { font-size: 34px; }
+      .page-header p { font-size: 16px; }
+      .contact-form { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <aside class="sidebar" aria-label="Боковая панель">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">B</span>Меню</div>
+    <nav aria-label="Основная навигация">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalog.html"><span class="nav-icon" aria-hidden="true">▦</span>Категории</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacts.html#contact-form"><span class="nav-icon" aria-hidden="true">≡</span>Заказы</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contacts.html" aria-current="page"><span class="nav-icon" aria-hidden="true">○</span>Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="account"><strong>Пользователь</strong><br class="d-none d-md-block"><small>Учебный режим</small></div>
+  </aside>
+  <div class="page">
+    <header class="page-header">
+      <h1>Контакты</h1>
+    </header>
+    <main id="content" tabindex="-1">
+      <div class="row g-5 align-items-start">
+        <div class="col-12 col-md-6">
+          <form id="contact-form" class="contact-form" method="post" action="/contacts.html" accept-charset="UTF-8">
+            <div class="mb-3">
+              <label class="form-label" for="name">Имя</label>
+              <input class="form-control" id="name" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="email">Почта</label>
+              <div class="input-group">
+                <span class="input-group-text" aria-hidden="true">@</span>
+                <input class="form-control" type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="message">Сообщение</label>
+              <textarea class="form-control" id="message" name="message" rows="3" maxlength="4000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+          </form>
+        </div>
+        <section id="contact-details" class="col-12 col-md-6" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="h4 mb-3">Наши контакты</h2>
+          <p>Уточните информацию о товаре, его наличии или условиях заказа. Укажите имя, почту и вопрос в форме слева.</p>
+          <p>Это учебный магазин. Сообщение принимает локальный сервер и выводит в консоль; письмо по электронной почте не отправляется. Не вводите личные данные.</p>
+          <p class="text-secondary mb-0">Для проверки можно использовать адрес user@example.com.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="page-footer">Учебный магазин · Прототип интерфейса</footer>
+  </div>
+</body>
+</html>

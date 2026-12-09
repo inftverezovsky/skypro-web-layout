@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная — Учебный магазин</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; color: #212529; background: #fff; }
+    .skip-link { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px; background: white; }
+    .skip-link:focus { top: 8px; }
+    .sidebar { width: 245px; min-height: 100vh; padding: 16px 14px; background: #212529; color: white; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; }
+    .brand { display: flex; gap: 10px; align-items: center; padding-bottom: 16px; margin-bottom: 12px; border-bottom: 1px solid #495057; font-size: 24px; }
+    .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 6px; background: #fff; color: #212529; font-weight: 700; }
+    .sidebar .nav-link { color: #fff; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+    .sidebar .nav-link:hover { background: #343a40; }
+    .sidebar .nav-link.active { background: #0d6efd; }
+    .nav-icon { width: 18px; text-align: center; }
+    .account { margin-top: auto; padding: 16px 12px 0; border-top: 1px solid #495057; }
+    .account small { color: #ced4da; }
+    .page { margin-left: 245px; min-height: 100vh; padding: 72px 5% 20px; display: flex; flex-direction: column; }
+    .page-header { text-align: center; margin-bottom: 64px; }
+    .page-header h1 { font-size: 44px; font-weight: 400; margin: 8px 0; }
+    .page-header p { color: #6c757d; font-size: 18px; margin: 12px 0 0; }
+    main { flex: 1; width: 100%; max-width: 1140px; margin-inline: auto; }
+    .page-footer { margin-top: 56px; padding-top: 16px; color: #6c757d; font-size: 14px; border-top: 1px solid #e9ecef; }
+    .contact-form { max-width: 420px; border: 1px solid #ced4da; border-radius: 8px; padding: 20px; }
+    .contact-form .form-control { min-height: 44px; }
+    .contact-form textarea { min-height: 100px; }
+    .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .product-card { max-width: 290px; margin-inline: auto; }
+    .product-card .card-header { padding: 14px; background: #f7f7f7; }
+    .product-card .card-body { padding: 16px; }
+    .product-card .price { font-size: 32px; font-weight: 500; margin: 0 0 14px; }
+    .product-card .card-text { min-height: 48px; font-size: 14px; }
+    :focus-visible { outline: 3px solid #6ea8fe; outline-offset: 3px; }
+    @media (max-width: 767.98px) {
+      .sidebar { position: static; width: 100%; min-height: auto; padding: 14px 18px; }
+      .brand { padding-bottom: 10px; margin-bottom: 10px; font-size: 21px; }
+      .sidebar .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+      .account { padding: 12px 0 0; margin-top: 14px; }
+      .account small { margin-left: 8px; }
+      .page { margin-left: 0; padding: 30px 20px 20px; min-height: calc(100vh - 250px); }
+      .page-header { margin-bottom: 30px; }
+      .page-header h1 { font-size: 34px; }
+      .page-header p { font-size: 16px; }
+      .contact-form { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <aside class="sidebar" aria-label="Боковая панель">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">B</span>Меню</div>
+    <nav aria-label="Основная навигация">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalog.html"><span class="nav-icon" aria-hidden="true">▦</span>Категории</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacts.html#contact-form"><span class="nav-icon" aria-hidden="true">≡</span>Заказы</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacts.html"><span class="nav-icon" aria-hidden="true">○</span>Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="account"><strong>Пользователь</strong><br class="d-none d-md-block"><small>Учебный режим</small></div>
+  </aside>
+  <div class="page">
+    <header class="page-header">
+      <h1>Главная</h1>
+      <p>Вы находитесь на сайте, предназначенном для продажи товаров.</p>
+    </header>
+    <main id="content" tabindex="-1">
+      <div class="row row-cols-1 row-cols-lg-3 g-5">
+        <div class="col">
+          <article class="card product-card shadow-sm h-100">
+            <div class="card-header text-center"><h2 class="h5 mb-0">Товар 1</h2></div>
+            <div class="card-body d-flex flex-column">
+              <p class="price text-center">$ 100</p>
+              <p class="card-text">10 пользователей, 2 ГБ хранилища, поддержка по почте и доступ к справочному центру.</p>
+              <a class="btn btn-outline-primary w-100 mt-auto" href="contacts.html#contact-form">Купить</a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card product-card shadow-sm h-100">
+            <div class="card-header text-center"><h2 class="h5 mb-0">Товар 2</h2></div>
+            <div class="card-body d-flex flex-column">
+              <p class="price text-center">$ 100</p>
+              <p class="card-text">10 пользователей, 2 ГБ хранилища, поддержка по почте и доступ к справочному центру.</p>
+              <a class="btn btn-outline-primary w-100 mt-auto" href="contacts.html#contact-form">Купить</a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card product-card shadow-sm h-100">
+            <div class="card-header text-center"><h2 class="h5 mb-0">Товар 3</h2></div>
+            <div class="card-body d-flex flex-column">
+              <p class="price text-center">$ 100</p>
+              <p class="card-text">10 пользователей, 2 ГБ хранилища, поддержка по почте и доступ к справочному центру.</p>
+              <a class="btn btn-outline-primary w-100 mt-auto" href="contacts.html#contact-form">Купить</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="page-footer">Учебный магазин · Прототип интерфейса</footer>
+  </div>
+</body>
+</html>
